@@ -27,9 +27,9 @@ codex plugin marketplace add Koonfi/koonfi-hardware
 codex plugin add koonfi-hardware@koonfi
 ```
 
-**Claude on the web or desktop.** Download this repository, zip the folder `skills/koonfi-pc-upgrade` and [upload it as a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+**Claude on the web or desktop.** Download this repository, zip the folder `plugins/koonfi-hardware/skills/koonfi-pc-upgrade` and [upload it as a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-The plugin contains [one text file with instructions](skills/koonfi-pc-upgrade/SKILL.md). It starts no server and runs no code on your computer.
+The plugin contains [one text file with instructions](plugins/koonfi-hardware/skills/koonfi-pc-upgrade/SKILL.md). It starts no server and runs no code on your computer.
 
 ## Try it
 
@@ -82,7 +82,7 @@ python -B -m unittest -v
 
 The [expected output](examples/result.json) uses grosze (1/100 PLN) and millimetres. The script checks the arithmetic only. To judge an assistant's answers, use these [test prompts](examples/eval.md).
 
-To try a local copy of the plugin, run `claude --plugin-dir .` in the repository folder.
+To try a local copy of the plugin, run `claude --plugin-dir plugins/koonfi-hardware` in the repository folder.
 
 ## License
 

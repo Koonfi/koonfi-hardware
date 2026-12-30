@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "koonfi-hardware",
-      "source": "./",
+      "source": "./plugins/koonfi-hardware",
       "description": "Checks desktop PC upgrade quotes against the parts you already own: fit, power connectors, total cost and what to ask before you buy."
     }
   ]
