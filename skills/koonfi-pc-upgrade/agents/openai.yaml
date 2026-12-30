@@ -1,0 +1,4 @@
+interface:
+  display_name: "Koonfi PC Upgrade"
+  short_description: "Compare PC upgrade quotes and flag missing evidence"
+  default_prompt: "Use $koonfi-pc-upgrade to check two upgrade quotes against my PC and list what I should ask before buying."

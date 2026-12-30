@@ -1,0 +1,8 @@
+{
+  "name": "koonfi-hardware",
+  "description": "Compare desktop upgrade quotes against a buyer’s existing parts, with evidence and open questions.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Koonfi"
+  }
+}

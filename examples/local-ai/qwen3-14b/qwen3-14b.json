@@ -1,0 +1,123 @@
+{
+  "title": "GeForce RTX 5060 Ti • Qwen3 14B • GGUF",
+  "checked": "2026-12-30",
+  "tool": "match_ai_models_to_graphics_card",
+  "source": "Koonfi connector for ChatGPT",
+  "source_page": "https://koonfi.eu/calculators/llm-vram",
+  "method": "Memory needed = GGUF file size + context cache (FP16) + an approximate compute buffer. Approximate, not a measurement. Model sizes are in GB (10^9 bytes). Card memory is binary, so a 24 GB card holds 25.8 GB, of which 95% is counted as usable.",
+  "limits": "Memory estimates only. No speed, quality or runtime compatibility tests. Links prefill the hardware and context. Select the model and quantization separately.",
+  "results": [
+    {
+      "input": {
+        "gpu": "RTX 5060 Ti 8 GB",
+        "model": "Qwen3 14B",
+        "context_k": 4,
+        "ram_gb": 32,
+        "language": "pl"
+      },
+      "output": {
+        "data_date": "2026-12-23",
+        "gpu": "GeForce RTX 5060 Ti 8 GB",
+        "usable_gpu_memory_gb": 8.16,
+        "quantizations": [
+          {
+            "quantization": "Q5_K_M",
+            "memory_needed_gb": 11.8,
+            "fits": false
+          },
+          {
+            "quantization": "Q4_K_M",
+            "memory_needed_gb": 10.3,
+            "fits": false
+          }
+        ]
+      },
+      "calculator_pl": "https://koonfi.pl/kalkulatory/vram-llm?vram=8&ram=32",
+      "calculator_en": "https://koonfi.eu/calculators/llm-vram?vram=8&ram=32"
+    },
+    {
+      "input": {
+        "gpu": "RTX 5060 Ti 8 GB",
+        "model": "Qwen3 14B",
+        "context_k": 32,
+        "ram_gb": 32,
+        "language": "pl"
+      },
+      "output": {
+        "data_date": "2026-12-23",
+        "gpu": "GeForce RTX 5060 Ti 8 GB",
+        "usable_gpu_memory_gb": 8.16,
+        "quantizations": [
+          {
+            "quantization": "Q5_K_M",
+            "memory_needed_gb": 17,
+            "fits": false
+          },
+          {
+            "quantization": "Q4_K_M",
+            "memory_needed_gb": 15.5,
+            "fits": false
+          }
+        ]
+      },
+      "calculator_pl": "https://koonfi.pl/kalkulatory/vram-llm?vram=8&ram=32&ctx=32",
+      "calculator_en": "https://koonfi.eu/calculators/llm-vram?vram=8&ram=32&ctx=32"
+    },
+    {
+      "input": {
+        "gpu": "RTX 5060 Ti 16 GB",
+        "model": "Qwen3 14B",
+        "context_k": 4,
+        "ram_gb": 32,
+        "language": "pl"
+      },
+      "output": {
+        "data_date": "2026-12-23",
+        "gpu": "GeForce RTX 5060 Ti 16 GB",
+        "usable_gpu_memory_gb": 16.32,
+        "quantizations": [
+          {
+            "quantization": "Q5_K_M",
+            "memory_needed_gb": 11.8,
+            "fits": true
+          },
+          {
+            "quantization": "Q4_K_M",
+            "memory_needed_gb": 10.3,
+            "fits": true
+          }
+        ]
+      },
+      "calculator_pl": "https://koonfi.pl/kalkulatory/vram-llm?vram=16&ram=32",
+      "calculator_en": "https://koonfi.eu/calculators/llm-vram?vram=16&ram=32"
+    },
+    {
+      "input": {
+        "gpu": "RTX 5060 Ti 16 GB",
+        "model": "Qwen3 14B",
+        "context_k": 32,
+        "ram_gb": 32,
+        "language": "pl"
+      },
+      "output": {
+        "data_date": "2026-12-23",
+        "gpu": "GeForce RTX 5060 Ti 16 GB",
+        "usable_gpu_memory_gb": 16.32,
+        "quantizations": [
+          {
+            "quantization": "Q5_K_M",
+            "memory_needed_gb": 17,
+            "fits": false
+          },
+          {
+            "quantization": "Q4_K_M",
+            "memory_needed_gb": 15.5,
+            "fits": true
+          }
+        ]
+      },
+      "calculator_pl": "https://koonfi.pl/kalkulatory/vram-llm?vram=16&ram=32&ctx=32",
+      "calculator_en": "https://koonfi.eu/calculators/llm-vram?vram=16&ram=32&ctx=32"
+    }
+  ]
+}

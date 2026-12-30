@@ -1,0 +1,37 @@
+{
+  "example": true,
+  "scope": "Documented GPU clearance and power constraints only",
+  "basis": "PLN gross including delivery, self-installation, both fictional quotes dated 2026-12-29",
+  "pc": {
+    "source": "Synthetic case manual, p. 8 (front radiator installed)",
+    "usable_gpu_mm": 300
+  },
+  "quotes": [
+    {
+      "id": "A",
+      "source": "Synthetic quote A, p. 2 and fit checklist",
+      "gpu_mm": 310,
+      "checks": {
+        "width": "pass",
+        "cable_space": "pass",
+        "power": "pass",
+        "connectors": "pass"
+      },
+      "price_minor": 218000,
+      "delivery_minor": 0
+    },
+    {
+      "id": "B",
+      "source": "Synthetic quote B, p. 1 and fit checklist",
+      "gpu_mm": 285,
+      "checks": {
+        "width": "pass",
+        "cable_space": "pass",
+        "power": "pass",
+        "connectors": "unknown"
+      },
+      "price_minor": 227000,
+      "delivery_minor": 2000
+    }
+  ]
+}

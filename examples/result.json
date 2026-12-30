@@ -1,0 +1,35 @@
+{
+  "example": true,
+  "scope": "Documented GPU clearance and power constraints only",
+  "basis": "PLN gross including delivery, self-installation, both fictional quotes dated 2026-12-29",
+  "results": [
+    {
+      "id": "A",
+      "verdict": "blocked",
+      "clearance_mm": -10,
+      "quoted_total_minor": 218000,
+      "failed": [
+        "length"
+      ],
+      "unknown": [],
+      "sources": [
+        "Synthetic case manual, p. 8 (front radiator installed)",
+        "Synthetic quote A, p. 2 and fit checklist"
+      ]
+    },
+    {
+      "id": "B",
+      "verdict": "needs_evidence",
+      "clearance_mm": 15,
+      "quoted_total_minor": 229000,
+      "failed": [],
+      "unknown": [
+        "connectors"
+      ],
+      "sources": [
+        "Synthetic case manual, p. 8 (front radiator installed)",
+        "Synthetic quote B, p. 1 and fit checklist"
+      ]
+    }
+  ]
+}

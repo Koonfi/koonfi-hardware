@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Koonfi • Qwen3 14B na RTX 5060 Ti</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0b1c37;--blue:#174ed0;--muted:#465c78;--line:#dce4ef;--teal:#086751;--amber:#9b4200;--bg:#f4f7fb}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+header{background:var(--ink);color:#fff}
+.wrap,main{max-width:1010px;width:92%;margin:auto}
+header .wrap,.line,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap,.line{justify-content:space-between}
+header .wrap{padding:14px 0}
+.logo{font-size:25px;letter-spacing:-1.3px;font-weight:800}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:20px;background:#67e9c2;margin-left:4px}
+.tag{color:var(--blue);font-size:12px;text-transform:uppercase;letter-spacing:1.55px;font-weight:700}
+main{padding:35px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4.2vw,45px);line-height:1.09;letter-spacing:-.04em;margin:8px 0 12px}
+h2{font-size:23px;letter-spacing:-.5px;line-height:1.22}
+#lead{max-width:75ch;color:var(--muted);font-size:17px}
+.panel,aside{border:1px solid var(--line);border-radius:18px;background:white;padding:clamp(16px,3vw,28px)}
+.panel{margin:23px 0 15px}
+.switch{display:inline-flex;gap:3px;background:#edf2fa;padding:4px;border-radius:12px}
+button,a{font:inherit;font-weight:600;cursor:pointer}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+button{color:var(--muted);border:0;border-radius:9px;padding:8px 16px;font-size:15px;background:transparent}
+button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 6px #0f24451c}
+header button{color:#d2e0fa;border:1px solid transparent;padding:8px 12px}
+header nav{gap:4px}
+:focus-visible{outline:3px solid #2283ef;outline-offset:3px}
+#caption,small,footer,summary,.key{font-size:14px;color:var(--muted)}
+#caption{padding:8px 0 19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.out{padding:20px 24px 21px 0}
+.out+.out{border-left:1px solid var(--line);padding-left:24px;padding-right:0}
+.out h3{margin:0;font-size:17px}
+.num{font-size:clamp(31px,5vw,47px);font-weight:650;letter-spacing:-.045em;line-height:1.3;font-variant-numeric:tabular-nums}
+.num span{font-size:19px;letter-spacing:0}
+.bar{margin:13px 0 9px;height:15px;background:#e9eef6;border-radius:6px;position:relative}
+.bar:after{content:'';position:absolute;top:-6px;bottom:-6px;left:81.6%;background:var(--ink);width:2px}
+.bar b{display:block;height:100%;border-radius:6px;background:#2485df}
+.over .bar b{background:linear-gradient(to right,#2485df 0 96%,#e77624 96%)}
+.verdict{font-weight:700;color:var(--teal);font-size:16px}
+.over .verdict{color:var(--amber)}
+.key{margin:0 0 12px;display:flex;align-items:center;gap:9px}
+.key:before{content:'';height:14px;width:2px;background:var(--ink)}
+#decision{font-size:17px;font-weight:600;margin:18px 0 4px;max-width:86ch}
+#eight{font-size:15px;color:var(--muted)}
+aside{display:grid;grid-template-columns:1fr 1.65fr;gap:22px;align-items:start}
+aside h2{margin-bottom:10px}
+#prompt{font-size:15px;margin-bottom:12px}
+.actions{font-size:14px}
+#copy{background:var(--blue);color:white;min-height:44px}
+footer{padding:18px 0}
+footer p{margin-bottom:9px}
+summary{cursor:pointer;font-weight:600}
+details p{max-width:88ch;padding-top:6px}
+#feedback{font-size:14px}
+@media(max-width:680px){aside,.grid{grid-template-columns:1fr;gap:0}aside{gap:14px}.out,.out+.out{padding:15px 0;border-left:0}.out+.out{border-top:1px solid var(--line)}.switch{width:100%}.switch button{flex:1;padding:9px 5px}main{padding-top:22px}#lead{font-size:16px}}
+@media print{body{background:white;font-size:13px}header,.actions,#feedback{display:none}main{padding:0}h1{font-size:32px}.panel,aside{break-inside:avoid}a{color:var(--ink)}button[aria-pressed=false]{display:none}}
+
+.actions{gap:14px;align-items:center}
+.assistant{gap:20px;align-items:stretch}
+.assistant h2{font-size:21px}
+.assistant .switch{margin:2px 0 10px}
+.assistant small{display:block;max-width:38ch;line-height:1.55}
+.assistant p{min-height:4.5em}
+.assistant a{font-size:14px}
+.assistant #feedback{margin-top:5px;font-weight:600;color:var(--teal)}
+.assistant .switch button{padding:9px 16px}
+@media(max-width:680px){.assistant{gap:12px}.assistant p{min-height:0}.assistant small{max-width:none}.actions{gap:10px}}
+@media print{.assistant .switch{display:none}}
+</style>
+<header><div class="wrap"><div class="logo">Koonfi<i></i></div><nav aria-label="Language"><button id="pl" aria-pressed="true">PL</button><button id="en" aria-pressed="false">EN</button></nav></div></header>
+<main>
+<noscript>
+<h1>Czy RTX 5060 Ti 16 GB wystarczy do Qwen3 14B?</h1>
+<p>Przy 32 tys. tokenów Q4_K_M mieści się w szacowanym budżecie karty. Q5_K_M przekracza ten budżet. Przy 4 tys. tokenów mieszczą się oba warianty.</p>
+<p>Obliczenia Koonfi z 30.12.2026 dla jednej karty i 32 GB RAM. Dane z 23.12.2026. Wynik dotyczy pamięci. Szybkość, jakość odpowiedzi i zgodność aplikacji wymagają odrębnego sprawdzenia.</p>
+<p><a href="./qwen3-14b.json">Dane JSON</a> · <a href="./qwen3-14b.csv">CSV</a> · <a href="./README.md">English results</a></p>
+<style>main>section,main>aside,main>footer,header nav{display:none}</style>
+</noscript>
+<div class="tag" id="tag"></div>
+<h1 id="headline"></h1>
+<p id="lead"></p>
+<section class="panel">
+  <div class="line"><h2>Qwen3 14B · GGUF</h2>
+  <div class="switch" role="group" aria-label="GGUF"><button aria-pressed="true" id="q5">Q5_K_M</button><button id="q4" aria-pressed="false">Q4_K_M</button></div></div>
+  <p id="caption"></p>
+  <p class="key" id="key"></p>
+  <div aria-live="polite">
+    <div class="grid"><article id="short" class="out"></article><article id="long" class="out"></article></div>
+    <p id="decision"></p><p id="eight"></p>
+  </div>
+</section>
+<aside class="assistant">
+<div><h2 id="ask">Sprawdź swój przypadek</h2>
+<div class="switch" role="group" aria-label="AI"><button id="claude" aria-pressed="true">Claude</button><button id="chatgpt" aria-pressed="false">ChatGPT</button></div>
+<small id="how"></small></div>
+<div><p id="prompt"></p><div class="actions"><button id="copy"></button><a id="connect" href="https://claude.ai/directory/koonfi" target="_blank" rel="noopener"></a></div><div id="feedback" role="status"></div></div>
+</aside>
+<footer>
+<p id="limit"></p>
+<details><summary id="method"></summary><p id="explain"></p></details>
+<p style="margin-top:12px"><a id="calc" target="_blank" rel="noopener"></a> &nbsp; · &nbsp; <a href="./qwen3-14b.json" id="agent"></a> &nbsp; · &nbsp; <a href="./qwen3-14b.csv">CSV</a></p>
+</footer>
+</main>
+<script type="application/json" id="source">{"title":"GeForce RTX 5060 Ti • Qwen3 14B • GGUF","checked":"2026-12-30","tool":"match_ai_models_to_graphics_card","source":"Koonfi connector for ChatGPT","source_page":"https://koonfi.eu/calculators/llm-vram","method":"Memory needed = GGUF file size + context cache (FP16) + an approximate compute buffer. Approximate, not a measurement. Model sizes are in GB (10^9 bytes). Card memory is binary, so a 24 GB card holds 25.8 GB, of which 95% is counted as usable.","limits":"Memory estimates only. No speed, quality or runtime compatibility tests. Links prefill the hardware and context. Select the model and quantization separately.","results":[{"input":{"gpu":"RTX 5060 Ti 8 GB","model":"Qwen3 14B","context_k":4,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 8 GB","usable_gpu_memory_gb":8.16,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":11.8,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":10.3,"fits":false}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=8&ram=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=8&ram=32"},{"input":{"gpu":"RTX 5060 Ti 8 GB","model":"Qwen3 14B","context_k":32,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 8 GB","usable_gpu_memory_gb":8.16,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":17,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":15.5,"fits":false}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=8&ram=32&ctx=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=8&ram=32&ctx=32"},{"input":{"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":4,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 16 GB","usable_gpu_memory_gb":16.32,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":11.8,"fits":true},{"quantization":"Q4_K_M","memory_needed_gb":10.3,"fits":true}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=16&ram=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=16&ram=32"},{"input":{"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":32,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 16 GB","usable_gpu_memory_gb":16.32,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":17,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":15.5,"fits":true}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=16&ram=32&ctx=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=16&ram=32&ctx=32"}]}</script>
+<script>
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('source').textContent);
+let lang='pl',q='Q5_K_M';
+const t=(pl,en)=>lang==='pl'?pl:en;
+const number=n=>n.toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:1});
+let platform='claude';
+function setPlatform(){
+ const gpt=platform==='chatgpt';
+ for(const id of ['claude','chatgpt'])$(id).setAttribute('aria-pressed',String(platform===id));
+ $('ask').textContent=t('Sprawdź swój przypadek','Try your own setup');
+ $('how').textContent=t('Podłącz Koonfi, skopiuj pytanie i dostosuj dane. Do asystenta trafi tylko to, co sam wyślesz.','Connect Koonfi, copy the question and adjust the details. Only send the information you choose.');
+ $('copy').textContent=t('Kopiuj pytanie','Copy question');
+ $('connect').href=gpt?'https://chatgpt.com/plugins/plugin_asdk_app_6b1c1ec0ec28819191fb34d225e3128c':'https://claude.ai/directory/koonfi';
+ $('connect').textContent=gpt?t('Koonfi w ChatGPT ↗','Koonfi in ChatGPT ↗'):t('Koonfi w Claude ↗','Koonfi in Claude ↗');
+ $('feedback').textContent='';
+}
+for(const id of ['claude','chatgpt'])$(id).onclick=()=>{platform=id;render()};
+function render(){
+ document.documentElement.lang=lang;
+ document.title=t('Koonfi • Qwen3 14B na RTX 5060 Ti','Koonfi • Qwen3 14B on the RTX 5060 Ti');
+ for(const id of ['pl','en'])$(id).setAttribute('aria-pressed',String(id===lang));
+ for(const id of ['q5','q4'])$(id).setAttribute('aria-pressed',String(id===q.slice(0,2).toLowerCase()));
+ const set=(id,pl,en)=>$(id).textContent=t(pl,en);
+ set('tag','Koonfi   /   AI na własnym komputerze','Koonfi   /   Local AI');
+ set('headline','Czy 16 GB wystarczy do Qwen3 14B?','Is 16 GB enough for Qwen3 14B?');
+ set('lead','Na RTX 5060 Ti 16 GB model w wersji Q5_K_M mieści się przy 4 tys. tokenów. Przy 32 tys. przekracza dostępny budżet pamięci. Przełącz na Q4_K_M i zobacz różnicę.','On an RTX 5060 Ti 16 GB, Q5_K_M fits at 4K tokens. At 32K it exceeds the available memory budget. Switch to Q4_K_M to compare.');
+ set('caption','Jedna RTX 5060 Ti 16 GB i 32 GB RAM. Q4 i Q5 to warianty zapisu modelu. Q4 zajmuje mniej pamięci.','One RTX 5060 Ti 16 GB and 32 GB of RAM. Q4 and Q5 use different weight precisions. Q4 uses less memory.');
+  set('key','Dostępna pamięć po rezerwie 5% to 16,32 GB w jednostkach dziesiętnych.','With a 5% reserve the estimated GPU budget is 16.32 decimal GB.');
+ const result=(v,c)=>db.results.find(s=>s.input.context_k===c&&s.input.gpu==='RTX 5060 Ti '+v+' GB').output.quantizations.find(x=>x.quantization===q);
+ for (const [c,id] of [[4,'short'],[32,'long']]){
+   const x=result(16,c),box=$(id);
+   box.classList.toggle('over',!x.fits);
+   const name=t(c+' tys. tokenów',c+'K tokens');
+   const label=x.fits?t('Mieści się w pamięci karty','Fits in GPU memory'):t('Przekracza budżet pamięci','Exceeds GPU budget');
+   box.innerHTML='<h3>'+name+'</h3><div class="num">'+number(x.memory_needed_gb)+' <span>GB</span></div><div class="bar" aria-hidden="true"><b style="width:'+x.memory_needed_gb*5+'%"></b></div><div class="verdict">'+label+'</div>';
+ }
+ if(q==='Q5_K_M'){
+   set('decision','Przy długim kontekście najpierw sprawdź wersję Q4_K_M. Być może wystarczy zmienić plik modelu.','For a longer context, try the Q4_K_M file before upgrading the card.');
+ }else{
+   set('decision','Q4_K_M mieści się także przy 32 tys. tokenów. Zapas jest niewielki. Przed zakupem sprawdź tę konfigurację w swojej aplikacji.','Q4_K_M also fits at 32K, with little room to spare. Test this setup in your application before buying.');
+ }
+ set('eight','Wariant karty 8 GB ma do dyspozycji około 8,16 GB. Przy obu długościach kontekstu część modelu wymaga RAM.','The 8 GB card has about 8.16 GB available. Both context lengths require some system RAM for the model.');
+ setPlatform();
+ set('prompt','Użyj Koonfi. Mam RTX 5060 Ti 16 GB i 32 GB RAM. Czy Qwen3 14B w GGUF '+q+' zmieści się w całości w VRAM przy 4 tys. i 32 tys. tokenów? Jeśli zabraknie pamięci, sprawdź lżejszy wariant. Podaj założenia i link do kalkulatora.','Use Koonfi. I have an RTX 5060 Ti 16 GB and 32 GB of RAM. Will Qwen3 14B in GGUF '+q+' fit entirely in VRAM at 4K and 32K tokens? If it exceeds the budget, check a smaller quantization. Include assumptions and a link to the calculator.');
+ if(platform==='chatgpt')$('prompt').textContent=t('W aplikacji Koonfi porównaj Qwen3 14B w GGUF '+q+' dla 4 i 32 tys. tokenów na RTX 5060 Ti 16 GB z 32 GB RAM. Podaj potrzebną i dostępną pamięć, lżejszy wariant w razie braku miejsca oraz link do kalkulatora.','Use the Koonfi app to compare Qwen3 14B in GGUF '+q+' at 4K and 32K on an RTX 5060 Ti 16 GB with 32 GB RAM. Give required and available memory, a smaller variant if needed, and the calculator link.');
+ set('limit','Szacunek pamięci Koonfi • Dane z 23.12.2026 • Obliczenia z 30.12.2026. Wynik nie określa szybkości, jakości odpowiedzi ani zgodności programu z kartą.','Koonfi memory estimate • Data dated 23 Dec 2026 • Calculated 30 Dec 2026. Speed, response quality and runtime support were not tested.');
+ set('method','Jak liczymy GB i zapas pamięci?','How do we count GB and headroom?');
+ set('explain','Sumujemy rozmiar pliku GGUF, pamięć podręczną kontekstu w FP16 i szacowany bufor obliczeń. Koonfi przyjmuje 95% pamięci karty. Pojemność karty liczy w jednostkach binarnych, a wyniki pokazuje w dziesiętnych GB. Dlatego dla karty oznaczonej 16 GB budżet wynosi około 16,32 GB. W praktyce inne aplikacje mogą zostawić mniej miejsca. Link do kalkulatora ustawia sprzęt i kontekst 32 tys. tokenów. Wybierz model oraz wariant osobno.','We add the GGUF file, FP16 context cache and an estimated compute buffer. Koonfi assumes 95% of the card’s binary memory capacity is usable and reports decimal GB. That gives the 16 GB card a budget of about 16.32 GB. Other apps may leave less room. The calculator link sets the hardware and 32K context. Select the model and quantization separately.');
+ set('agent','Dane dla agenta · JSON','Agent data · JSON');
+ set('calc','Kalkulator Koonfi · 32 tys. tokenów ↗','Koonfi calculator · 32K tokens ↗');
+ $('calc').href=db.results.find(r=>r.input.context_k===32&&r.output.usable_gpu_memory_gb>10)['calculator_'+lang];
+ $('feedback').textContent='';
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('feedback').textContent=t('Skopiowano','Copied')}catch{const s=window.getSelection();s.selectAllChildren($('prompt'));$('feedback').textContent=t('Zaznaczono pytanie. Skopiuj je skrótem Ctrl+C lub ⌘C.','Question selected. Press Ctrl+C or ⌘C to copy.')}};
+$('pl').onclick=()=>{lang='pl';render()};
+$('en').onclick=()=>{lang='en';render()};
+$('q5').onclick=()=>{q='Q5_K_M';render()};
+$('q4').onclick=()=>{q='Q4_K_M';render()};
+render();
+</script>
+</html>
