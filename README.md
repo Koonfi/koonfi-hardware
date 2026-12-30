@@ -79,4 +79,6 @@ To try a local copy of the plugin, run `claude --plugin-dir .` in the repository
 
 ## License
 
-No license has been chosen yet, so default copyright applies. Questions and corrections are welcome in [Issues](https://github.com/Koonfi/koonfi-hardware/issues).
+[MIT](LICENSE). You may use, change and share these files if you keep the copyright notice. The license covers this repository only, not the Koonfi website, its data, name or logo.
+
+Questions and corrections are welcome in [Issues](https://github.com/Koonfi/koonfi-hardware/issues).

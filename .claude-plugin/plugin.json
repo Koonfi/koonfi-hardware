@@ -2,12 +2,13 @@
   "name": "koonfi-hardware",
   "displayName": "Koonfi PC Upgrade",
   "description": "Checks desktop PC upgrade quotes against the parts you already own: fit, power connectors, total cost and what to ask before you buy.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Koonfi",
     "url": "https://koonfi.eu/"
   },
   "homepage": "https://github.com/Koonfi/koonfi-hardware#readme",
   "repository": "https://github.com/Koonfi/koonfi-hardware",
+  "license": "MIT",
   "keywords": ["pc-building", "pc-upgrade", "gpu", "compatibility", "local-llm", "vram"]
 }
