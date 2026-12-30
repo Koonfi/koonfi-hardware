@@ -46,6 +46,12 @@ A good answer accepts neither quote yet:
 
 The first question to ask is which power connector card B uses, and whether your power supply has the cable for it.
 
+Two more questions to try. With [Koonfi connected](#add-koonfi-data-optional), the assistant can look up the named parts and the memory estimate. Without it, it asks for the missing facts.
+
+> Will an MSI GeForce RTX 5070 Ti Gaming Trio OC fit in my Fractal Design North? I have a 750 W power supply.
+
+> Can I run Qwen3 14B with a 32K context on an RTX 5060 Ti 16 GB with 32 GB of RAM?
+
 ## Add Koonfi data (optional)
 
 The skill works with the facts you paste. If you also connect Koonfi, the assistant can look up named parts, for example the clearance in your case or the recommended power supply.
@@ -62,6 +68,7 @@ At 32K tokens the Q5_K_M file needs more memory than the 16 GB card has. The sma
 
 - Results are only as good as the facts you give. Check the final measurements and connectors on the manufacturer's page.
 - The skill does not look up shop prices, predict FPS or place orders. It skips laptops and complete prebuilt PCs.
+- The skill itself sends nothing to Koonfi. If you connect Koonfi, it receives the details used in a lookup, such as part names. See the [privacy policy](https://koonfi.eu/privacy-policy).
 - Remove names, addresses, account numbers, order numbers and serial numbers before you paste a quote. The skill never needs a full invoice.
 
 ## For developers
