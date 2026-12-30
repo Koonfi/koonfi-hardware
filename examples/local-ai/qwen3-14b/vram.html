@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Koonfi • Qwen3 14B na RTX 5060 Ti</title>
+<title>Koonfi • Qwen3 14B on the RTX 5060 Ti</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#0b1c37;--blue:#174ed0;--muted:#465c78;--line:#dce4ef;--teal:#086751;--amber:#9b4200;--bg:#f4f7fb}
@@ -75,13 +75,13 @@ details p{max-width:88ch;padding-top:6px}
 @media(max-width:680px){.assistant{gap:12px}.assistant p{min-height:0}.assistant small{max-width:none}.actions{gap:10px}}
 @media print{.assistant .switch{display:none}}
 </style>
-<header><div class="wrap"><div class="logo">Koonfi<i></i></div><nav aria-label="Language"><button id="pl" aria-pressed="true">PL</button><button id="en" aria-pressed="false">EN</button></nav></div></header>
+<header><div class="wrap"><div class="logo">Koonfi<i></i></div><nav aria-label="Language"><button id="en" aria-pressed="true">EN</button><button id="pl" aria-pressed="false">PL</button></nav></div></header>
 <main>
 <noscript>
-<h1>Czy RTX 5060 Ti 16 GB wystarczy do Qwen3 14B?</h1>
-<p>Przy 32 tys. tokenów Q4_K_M mieści się w szacowanym budżecie karty. Q5_K_M przekracza ten budżet. Przy 4 tys. tokenów mieszczą się oba warianty.</p>
-<p>Obliczenia Koonfi z 30.12.2026 dla jednej karty i 32 GB RAM. Dane z 23.12.2026. Wynik dotyczy pamięci. Szybkość, jakość odpowiedzi i zgodność aplikacji wymagają odrębnego sprawdzenia.</p>
-<p><a href="./qwen3-14b.json">Dane JSON</a> · <a href="./qwen3-14b.csv">CSV</a> · <a href="./README.md">English results</a></p>
+<h1>Is an RTX 5060 Ti 16 GB enough for Qwen3 14B?</h1>
+<p>At 32K tokens, Q4_K_M fits in the estimated memory budget and Q5_K_M exceeds it. At 4K tokens both fit.</p>
+<p>Koonfi estimate from 30 December 2026 for one card and 32 GB of RAM, with data dated 23 December 2026. It covers memory only, not speed or answer quality.</p>
+<p><a href="./README.md">All results</a> · <a href="./qwen3-14b.json">JSON</a> · <a href="./qwen3-14b.csv">CSV</a></p>
 <style>main>section,main>aside,main>footer,header nav{display:none}</style>
 </noscript>
 <div class="tag" id="tag"></div>
@@ -98,7 +98,7 @@ details p{max-width:88ch;padding-top:6px}
   </div>
 </section>
 <aside class="assistant">
-<div><h2 id="ask">Sprawdź swój przypadek</h2>
+<div><h2 id="ask"></h2>
 <div class="switch" role="group" aria-label="AI"><button id="claude" aria-pressed="true">Claude</button><button id="chatgpt" aria-pressed="false">ChatGPT</button></div>
 <small id="how"></small></div>
 <div><p id="prompt"></p><div class="actions"><button id="copy"></button><a id="connect" href="https://claude.ai/directory/koonfi" target="_blank" rel="noopener"></a></div><div id="feedback" role="status"></div></div>
@@ -109,11 +109,11 @@ details p{max-width:88ch;padding-top:6px}
 <p style="margin-top:12px"><a id="calc" target="_blank" rel="noopener"></a> &nbsp; · &nbsp; <a href="./qwen3-14b.json" id="agent"></a> &nbsp; · &nbsp; <a href="./qwen3-14b.csv">CSV</a></p>
 </footer>
 </main>
-<script type="application/json" id="source">{"title":"GeForce RTX 5060 Ti • Qwen3 14B • GGUF","checked":"2026-12-30","tool":"match_ai_models_to_graphics_card","source":"Koonfi connector for ChatGPT","source_page":"https://koonfi.eu/calculators/llm-vram","method":"Memory needed = GGUF file size + context cache (FP16) + an approximate compute buffer. Approximate, not a measurement. Model sizes are in GB (10^9 bytes). Card memory is binary, so a 24 GB card holds 25.8 GB, of which 95% is counted as usable.","limits":"Memory estimates only. No speed, quality or runtime compatibility tests. Links prefill the hardware and context. Select the model and quantization separately.","results":[{"input":{"gpu":"RTX 5060 Ti 8 GB","model":"Qwen3 14B","context_k":4,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 8 GB","usable_gpu_memory_gb":8.16,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":11.8,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":10.3,"fits":false}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=8&ram=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=8&ram=32"},{"input":{"gpu":"RTX 5060 Ti 8 GB","model":"Qwen3 14B","context_k":32,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 8 GB","usable_gpu_memory_gb":8.16,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":17,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":15.5,"fits":false}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=8&ram=32&ctx=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=8&ram=32&ctx=32"},{"input":{"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":4,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 16 GB","usable_gpu_memory_gb":16.32,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":11.8,"fits":true},{"quantization":"Q4_K_M","memory_needed_gb":10.3,"fits":true}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=16&ram=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=16&ram=32"},{"input":{"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":32,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 16 GB","usable_gpu_memory_gb":16.32,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":17,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":15.5,"fits":true}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?vram=16&ram=32&ctx=32","calculator_en":"https://koonfi.eu/calculators/llm-vram?vram=16&ram=32&ctx=32"}]}</script>
+<script type="application/json" id="source">{"title":"GeForce RTX 5060 Ti • Qwen3 14B • GGUF","checked":"2026-12-30","tool":"match_ai_models_to_graphics_card","source":"Koonfi connector for ChatGPT","source_page":"https://koonfi.eu/calculators/llm-vram","method":"Memory needed = GGUF file size + context cache (FP16) + an approximate compute buffer. Approximate, not a measurement. Model sizes are in GB (10^9 bytes). Card memory is binary, so a 24 GB card holds 25.8 GB, of which 95% is counted as usable.","limits":"Memory estimates only. No speed, quality or runtime compatibility tests. Links open the model, hardware and context in the calculator, which shows GiB (1 GiB = 1.074 GB).","results":[{"input":{"gpu":"RTX 5060 Ti 8 GB","model":"Qwen3 14B","context_k":4,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 8 GB","usable_gpu_memory_gb":8.16,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":11.8,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":10.3,"fits":false}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?model=qwen3-14b&ctx=4&v=8&r=32&mode=calc","calculator_en":"https://koonfi.eu/calculators/llm-vram?model=qwen3-14b&ctx=4&v=8&r=32&mode=calc"},{"input":{"gpu":"RTX 5060 Ti 8 GB","model":"Qwen3 14B","context_k":32,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 8 GB","usable_gpu_memory_gb":8.16,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":17,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":15.5,"fits":false}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?model=qwen3-14b&ctx=32&v=8&r=32&mode=calc","calculator_en":"https://koonfi.eu/calculators/llm-vram?model=qwen3-14b&ctx=32&v=8&r=32&mode=calc"},{"input":{"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":4,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 16 GB","usable_gpu_memory_gb":16.32,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":11.8,"fits":true},{"quantization":"Q4_K_M","memory_needed_gb":10.3,"fits":true}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?model=qwen3-14b&ctx=4&v=16&r=32&mode=calc","calculator_en":"https://koonfi.eu/calculators/llm-vram?model=qwen3-14b&ctx=4&v=16&r=32&mode=calc"},{"input":{"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":32,"ram_gb":32,"language":"pl"},"output":{"data_date":"2026-12-23","gpu":"GeForce RTX 5060 Ti 16 GB","usable_gpu_memory_gb":16.32,"quantizations":[{"quantization":"Q5_K_M","memory_needed_gb":17,"fits":false},{"quantization":"Q4_K_M","memory_needed_gb":15.5,"fits":true}]},"calculator_pl":"https://koonfi.pl/kalkulatory/vram-llm?model=qwen3-14b&ctx=32&v=16&r=32&mode=calc","calculator_en":"https://koonfi.eu/calculators/llm-vram?model=qwen3-14b&ctx=32&v=16&r=32&mode=calc"}]}</script>
 <script>
 const $=id=>document.getElementById(id);
 const db=JSON.parse($('source').textContent);
-let lang='pl',q='Q5_K_M';
+let lang=/^pl\b/i.test(navigator.language)?'pl':'en',q='Q5_K_M';
 const t=(pl,en)=>lang==='pl'?pl:en;
 const number=n=>n.toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:1});
 let platform='claude';
@@ -158,10 +158,10 @@ function render(){
  if(platform==='chatgpt')$('prompt').textContent=t('W aplikacji Koonfi porównaj Qwen3 14B w GGUF '+q+' dla 4 i 32 tys. tokenów na RTX 5060 Ti 16 GB z 32 GB RAM. Podaj potrzebną i dostępną pamięć, lżejszy wariant w razie braku miejsca oraz link do kalkulatora.','Use the Koonfi app to compare Qwen3 14B in GGUF '+q+' at 4K and 32K on an RTX 5060 Ti 16 GB with 32 GB RAM. Give required and available memory, a smaller variant if needed, and the calculator link.');
  set('limit','Szacunek pamięci Koonfi • Dane z 23.12.2026 • Obliczenia z 30.12.2026. Wynik nie określa szybkości, jakości odpowiedzi ani zgodności programu z kartą.','Koonfi memory estimate • Data dated 23 Dec 2026 • Calculated 30 Dec 2026. Speed, response quality and runtime support were not tested.');
  set('method','Jak liczymy GB i zapas pamięci?','How do we count GB and headroom?');
- set('explain','Sumujemy rozmiar pliku GGUF, pamięć podręczną kontekstu w FP16 i szacowany bufor obliczeń. Koonfi przyjmuje 95% pamięci karty. Pojemność karty liczy w jednostkach binarnych, a wyniki pokazuje w dziesiętnych GB. Dlatego dla karty oznaczonej 16 GB budżet wynosi około 16,32 GB. W praktyce inne aplikacje mogą zostawić mniej miejsca. Link do kalkulatora ustawia sprzęt i kontekst 32 tys. tokenów. Wybierz model oraz wariant osobno.','We add the GGUF file, FP16 context cache and an estimated compute buffer. Koonfi assumes 95% of the card’s binary memory capacity is usable and reports decimal GB. That gives the 16 GB card a budget of about 16.32 GB. Other apps may leave less room. The calculator link sets the hardware and 32K context. Select the model and quantization separately.');
+ set('explain','Sumujemy rozmiar pliku GGUF, pamięć podręczną kontekstu w FP16 i szacowany bufor obliczeń. Koonfi przyjmuje 95% pamięci karty. Pojemność karty liczy w jednostkach binarnych, a wyniki pokazuje w dziesiętnych GB. Dlatego dla karty oznaczonej 16 GB budżet wynosi około 16,32 GB. W praktyce inne aplikacje mogą zostawić mniej miejsca. Link otwiera w kalkulatorze to samo ustawienie. Kalkulator pokazuje GiB, więc liczby są tam mniejsze: 1 GiB to około 1,07 GB.','We add the GGUF file, FP16 context cache and an estimated compute buffer. Koonfi assumes 95% of the card’s binary memory capacity is usable and reports decimal GB. That gives the 16 GB card a budget of about 16.32 GB. Other apps may leave less room. The link opens the same setup in the calculator. The calculator shows GiB, so its numbers are smaller: 1 GiB is about 1.07 GB.');
  set('agent','Dane dla agenta · JSON','Agent data · JSON');
  set('calc','Kalkulator Koonfi · 32 tys. tokenów ↗','Koonfi calculator · 32K tokens ↗');
- $('calc').href=db.results.find(r=>r.input.context_k===32&&r.output.usable_gpu_memory_gb>10)['calculator_'+lang];
+ $('calc').href=db.results.find(r=>r.input.context_k===32&&r.output.usable_gpu_memory_gb>10)['calculator_'+lang]+'&q='+q.slice(0,2).toLowerCase();
  $('feedback').textContent='';
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('feedback').textContent=t('Skopiowano','Copied')}catch{const s=window.getSelection();s.selectAllChildren($('prompt'));$('feedback').textContent=t('Zaznaczono pytanie. Skopiuj je skrótem Ctrl+C lub ⌘C.','Question selected. Press Ctrl+C or ⌘C to copy.')}};

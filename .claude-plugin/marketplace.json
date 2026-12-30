@@ -1,0 +1,15 @@
+{
+  "name": "koonfi",
+  "description": "PC hardware skills from Koonfi",
+  "owner": {
+    "name": "Koonfi",
+    "url": "https://koonfi.eu/"
+  },
+  "plugins": [
+    {
+      "name": "koonfi-hardware",
+      "source": "./",
+      "description": "Checks desktop PC upgrade quotes against the parts you already own: fit, power connectors, total cost and what to ask before you buy."
+    }
+  ]
+}

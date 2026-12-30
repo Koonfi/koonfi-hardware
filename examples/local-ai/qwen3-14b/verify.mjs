@@ -20,9 +20,10 @@ for (const {input: i, output: o, calculator_pl: pl, calculator_en: en} of db.res
   for (const [link, host] of [[pl,'koonfi.pl'],[en,'koonfi.eu']]) {
     const url = new URL(link);
     assert.equal(url.origin, 'https://' + host);
-    assert.equal(Number(url.searchParams.get('vram')), size);
-    assert.equal(Number(url.searchParams.get('ram')), i.ram_gb);
-    assert.equal(Number(url.searchParams.get('ctx') ?? 4), i.context_k);
+    assert.equal(Number(url.searchParams.get('v')), size);
+    assert.equal(Number(url.searchParams.get('r')), i.ram_gb);
+    assert.equal(Number(url.searchParams.get('ctx')), i.context_k);
+    assert.equal(url.searchParams.get('model'), 'qwen3-14b');
   }
   assert.equal(o.quantizations.length, 2);
   for (const q of o.quantizations) {
@@ -30,7 +31,7 @@ for (const {input: i, output: o, calculator_pl: pl, calculator_en: en} of db.res
     assert(Number.isFinite(q.memory_needed_gb) && q.memory_needed_gb > 0);
     assert.equal(q.fits, q.memory_needed_gb <= o.usable_gpu_memory_gb);
     seen.add([size, i.context_k, q.quantization].join('/'));
-    const row = [db.checked, db.tool, i.gpu, i.ram_gb, i.model, i.context_k, q.quantization, o.usable_gpu_memory_gb, q.memory_needed_gb, q.fits, o.data_date, pl, en];
+    const row = [db.checked, db.tool, i.gpu, i.ram_gb, i.model, i.context_k, q.quantization, o.usable_gpu_memory_gb, q.memory_needed_gb, q.fits, o.data_date, ...[pl, en].map(link => link + '&q=' + q.quantization.slice(0, 2).toLowerCase())];
     assert(lines.includes(row.join(';')));
   }
 }

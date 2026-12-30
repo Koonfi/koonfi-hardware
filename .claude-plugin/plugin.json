@@ -1,8 +1,13 @@
 {
   "name": "koonfi-hardware",
-  "description": "Compare desktop upgrade quotes against a buyer’s existing parts, with evidence and open questions.",
-  "version": "0.1.0",
+  "displayName": "Koonfi PC Upgrade",
+  "description": "Checks desktop PC upgrade quotes against the parts you already own: fit, power connectors, total cost and what to ask before you buy.",
+  "version": "0.2.0",
   "author": {
-    "name": "Koonfi"
-  }
+    "name": "Koonfi",
+    "url": "https://koonfi.eu/"
+  },
+  "homepage": "https://github.com/Koonfi/koonfi-hardware#readme",
+  "repository": "https://github.com/Koonfi/koonfi-hardware",
+  "keywords": ["pc-building", "pc-upgrade", "gpu", "compatibility", "local-llm", "vram"]
 }

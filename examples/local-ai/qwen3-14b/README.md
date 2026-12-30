@@ -1,47 +1,44 @@
 # Will Qwen3 14B fit on an RTX 5060 Ti?
 
-**Try changing the GGUF variant before buying more VRAM.** With 32K tokens, Q5_K_M needs an estimated 17.0 GB. Q4_K_M brings that down to 15.5 GB. The 16 GB card has an estimated 16.32 decimal GB available in this calculation. Q4_K_M leaves little headroom and may change answer quality. Try your own workload first.
+**It depends on the card's memory, the model file and the context length.** On the 16 GB card, both files below fit at 4K tokens. At 32K tokens only the smaller Q4_K_M file fits, with less than 1 GB to spare. On the 8 GB card neither file fits completely.
 
-[English calculator](https://koonfi.eu/calculators/llm-vram?vram=16&ram=32&ctx=32) · [Kalkulator po polsku](https://koonfi.pl/kalkulatory/vram-llm?vram=16&ram=32&ctx=32) · [Koonfi for Claude](https://claude.ai/directory/koonfi) · [Koonfi for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1c1ec0ec28819191fb34d225e3128c)
+![Memory estimate for Qwen3 14B on an RTX 5060 Ti 16 GB: 11.8 GB at 4K tokens fits, 17.0 GB at 32K tokens exceeds the budget](preview.png)
 
-Download this folder and open [vram.html](vram.html) in a browser. Switch between PL and EN, then select Q4 or Q5. All calculations on the page use the included snapshot. Online calculators may have newer data. Select Qwen3 14B and the GGUF variant in the calculator after following the link.
+## Estimated memory
 
-## Estimated full GPU fit
-
-| Context | GGUF weights | Estimated memory | RTX 5060 Ti 8 GB | RTX 5060 Ti 16 GB |
+| Context | Model file (GGUF) | Memory needed | RTX 5060 Ti 8 GB<br>(8.16 GB usable) | RTX 5060 Ti 16 GB<br>(16.32 GB usable) |
 |---|---|---:|---|---|
 | 4K | Q5_K_M | 11.8 GB | No | Yes |
 | 4K | Q4_K_M | 10.3 GB | No | Yes |
-| 32K | Q5_K_M | 17.0 GB | No | No |
-| 32K | Q4_K_M | 15.5 GB | No | Yes |
+| 32K | Q5_K_M | 17.0 GB | No | **No** |
+| 32K | Q4_K_M | 15.5 GB | No | **Yes** |
 
-System RAM is 32 GB throughout. An estimate over budget means the entire workload may not fit in GPU memory. Some runtimes can move part of it to system RAM.
+"No" means the model does not fit entirely in graphics memory. Many programs can still run it by moving part of it to system RAM, which is usually slower. Q4_K_M is a more compressed file, so answers may differ slightly in quality.
+
+**Try your own model and card:** [calculator in English](https://koonfi.eu/calculators/llm-vram?model=qwen3-14b&q=q5&ctx=32&v=16&r=32&mode=calc) · [kalkulator po polsku](https://koonfi.pl/kalkulatory/vram-llm?model=qwen3-14b&q=q5&ctx=32&v=16&r=32&mode=calc). The links open the 32K, Q5_K_M case. The calculator shows GiB, so 17.0 GB appears there as 15.87 GiB.
 
 ## Ask Claude or ChatGPT
 
-With Koonfi connected, copy this question and substitute your hardware.
+Connect Koonfi in [Claude](https://claude.ai/directory/koonfi) or [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1c1ec0ec28819191fb34d225e3128c), then paste this question with your own hardware.
 
 > Use Koonfi to check Qwen3 14B on an RTX 5060 Ti 16 GB with 32 GB of RAM. Compare 4K and 32K contexts for GGUF Q5_K_M and Q4_K_M. Show estimated memory and available VRAM in the same units. Which settings would you try before buying a new card? Flag unknowns and link to the calculator.
 
-## Reproduce the estimate
+## How the estimate works
 
-[JSON with all four requests and selected results](qwen3-14b.json) · [CSV with one row per variant](qwen3-14b.csv) · [Offline consistency check](verify.mjs)
+Memory needed = GGUF file + context cache (FP16) + an estimated compute buffer.
 
-Call `match_ai_models_to_graphics_card` once per input object. These two examples reproduce the 16 GB comparison. The input language matches the saved snapshot.
+Koonfi counts 95% of the card's memory as usable. Card memory is binary and results are in decimal GB, so a 16 GB card has about 16.32 GB usable. Other programs and different cache settings will change the result.
+
+These are calculator estimates, not measurements on real hardware. They say nothing about speed. The numbers were calculated on 30 December 2026 with Koonfi data dated 23 December 2026, for one card and 32 GB of RAM.
+
+## Files
+
+- [vram.html](vram.html): interactive version in English and Polish. GitHub shows only its source, so download the folder and open the file in a browser.
+- [qwen3-14b.json](qwen3-14b.json) and [qwen3-14b.csv](qwen3-14b.csv): the same eight results as data. The CSV uses semicolons.
+- [verify.mjs](verify.mjs): run `node verify.mjs` to confirm that the page, JSON and CSV agree. It needs no packages or network.
+
+To repeat the calculation, call the Koonfi tool `match_ai_models_to_graphics_card` once per context length:
 
 ```json
-[
-  {"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":4,"ram_gb":32,"language":"pl"},
-  {"gpu":"RTX 5060 Ti 16 GB","model":"Qwen3 14B","context_k":32,"ram_gb":32,"language":"pl"}
-]
+{"gpu": "RTX 5060 Ti 16 GB", "model": "Qwen3 14B", "context_k": 32, "ram_gb": 32}
 ```
-
-Look up each quantization by name. If a variant is missing, report that gap. Preserve the data date and GPU memory size. For other cards, get fresh estimates. Never infer speed or real-world quality from a memory estimate.
-
-### How to read the numbers
-
-The estimate adds the GGUF file, FP16 context cache and a compute buffer. Koonfi reserves 5% of the binary capacity of each GPU and reports decimal GB. The resulting budgets are about 8.16 and 16.32 GB. Other applications, cache settings and the runtime can change the outcome.
-
-Source — Koonfi connector for ChatGPT, queried 30 December 2026 with data dated 23 December 2026. These are calculator estimates. There was no physical hardware benchmark. The prompt is an example for reproducing the check.
-
-To check the saved data locally, run `node verify.mjs` with a current Node.js installation. No dependencies or network access are needed. The check compares the HTML, JSON and semicolon-delimited CSV. It does not call either assistant.

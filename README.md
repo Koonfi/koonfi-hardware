@@ -1,38 +1,82 @@
-# Koonfi · Can I install this upgrade?
+# Koonfi PC Upgrade
 
-[Open Koonfi in Claude](https://claude.ai/directory/koonfi) · [Open Koonfi in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1c1ec0ec28819191fb34d225e3128c)
+**Find out whether a PC upgrade will fit before you pay for it.**
 
-Try the prompt below in either assistant. For local AI, [check whether Qwen3 14B fits on an RTX 5060 Ti](examples/local-ai/qwen3-14b/README.md) and compare memory estimates across context lengths.
+This is a free skill for Claude Code, Claude and Codex. Paste one or more quotes and describe your PC. The assistant checks each part against what you already own and tells you:
 
-Review two GPU quotes before ordering. Spot a card that is too long, ask for a missing connector specification and separate the amount quoted from what installation could cost. The skill works with pasted evidence alone. If the buyer already connected Koonfi, the assistant can check named hardware.
+- what will not fit, for example a graphics card longer than your case allows
+- what nobody has confirmed yet, for example the power connector
+- what each quote really costs with shipping and other fees
+- the one question to ask the seller first
 
-**Try this in a fresh conversation**
+It is made by [Koonfi](https://koonfi.eu/), a PC hardware comparison site and PC builder.
+
+## Install
+
+**Claude Code**
+
+```
+/plugin marketplace add Koonfi/koonfi-hardware
+/plugin install koonfi-hardware@koonfi
+```
+
+**Codex**
+
+```sh
+codex plugin marketplace add Koonfi/koonfi-hardware
+codex plugin add koonfi-hardware@koonfi
+```
+
+**Claude on the web or desktop.** Download this repository, zip the folder `skills/koonfi-pc-upgrade` and [upload it as a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+The plugin contains [one text file with instructions](skills/koonfi-pc-upgrade/SKILL.md). It starts no server and runs no code on your computer.
+
+## Try it
+
+Start a new conversation and paste this example. The offers are made up.
 
 > Both fictional offers are dated 2026-12-29. I have 300 mm of GPU space after installing my radiator. A costs PLN 2,180 delivered and is 310 mm long. B costs PLN 2,270 plus PLN 20 shipping and is 285 mm long. Both are gross prices for self-installation. The seller confirms the width, cable space and power budget for both but gives no connector specification for B. Which quote can I accept? What should I ask first?
 
-**Expected answer.** Hold both orders. A exceeds the limit by 10 mm. B leaves 15 mm, costs PLN 2,290 delivered and needs confirmation of its connector and the available PSU cables. Ask for the exact board model and the connector requirements. These numbers illustrate a decision rule with invented data.
+A good answer accepts neither quote yet:
 
-## Use the skill
+| Quote | Length | Total | Verdict |
+|---|---|---:|---|
+| A | 10 mm too long | PLN 2,180 | Blocked |
+| B | 15 mm to spare | PLN 2,290 | Needs evidence: power connector |
 
-- **Claude** · Review [SKILL.md](skills/koonfi-pc-upgrade/SKILL.md). Zip the folder `koonfi-pc-upgrade/` with the file directly inside. Use [Claude's skill upload](https://support.claude.com/en/articles/12512180-use-skills-in-claude) where enabled. For optional model checks, separately connect [Koonfi](https://claude.ai/directory/koonfi).
-- **Claude Code** · The repo root is a local [plugin](https://code.claude.com/docs/en/plugins/publish). Review its contents, then try `claude --plugin-dir .` from the root. The plugin only supplies the instructions. It starts no server.
-- **Codex** · Copy `skills/koonfi-pc-upgrade/` to your project's `.agents/skills/` and start a fresh session. Ask `$koonfi-pc-upgrade` to review the example above. See [Codex skills](https://developers.openai.com/codex/skills/).
+The first question to ask is which power connector card B uses, and whether your power supply has the cable for it.
 
-## Reproduce the arithmetic
+## Add Koonfi data (optional)
 
-From the repository root with Python 3.10+ and the standard library, run
+The skill works with the facts you paste. If you also connect Koonfi, the assistant can look up named parts, for example the clearance in your case or the recommended power supply.
+
+[Koonfi in Claude](https://claude.ai/directory/koonfi) · [Koonfi in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1c1ec0ec28819191fb34d225e3128c)
+
+## Example: will Qwen3 14B fit on an RTX 5060 Ti?
+
+[![Memory estimate for Qwen3 14B on an RTX 5060 Ti 16 GB: 11.8 GB at 4K tokens fits, 17.0 GB at 32K tokens exceeds the budget](examples/local-ai/qwen3-14b/preview.png)](examples/local-ai/qwen3-14b/README.md)
+
+At 32K tokens the Q5_K_M file needs more memory than the 16 GB card has. The smaller Q4_K_M file fits. [See the numbers and the data](examples/local-ai/qwen3-14b/README.md).
+
+## Limits and privacy
+
+- Results are only as good as the facts you give. Check the final measurements and connectors on the manufacturer's page.
+- The skill does not look up shop prices, predict FPS or place orders. It skips laptops and complete prebuilt PCs.
+- Remove names, addresses, account numbers, order numbers and serial numbers before you paste a quote. The skill never needs a full invoice.
+
+## For developers
+
+`quote_check.py` applies the same decision rule to [the example above](examples/quotes.json), so you can see exactly how each verdict is reached. It needs Python 3.10 or newer and no packages.
 
 ```sh
 python -B quote_check.py
 python -B -m unittest -v
 ```
 
-[Input](examples/quotes.json) · [Expected output](examples/result.json) · [Skill evaluation prompts](examples/eval.md)
+The [expected output](examples/result.json) uses grosze (1/100 PLN) and millimetres. The script checks the arithmetic only. To judge an assistant's answers, use these [test prompts](examples/eval.md).
 
-The local script reads only the provided JSON sample. It cannot parse documents, infer missing facts, verify a seller or test an assistant's behavior. Amounts are integer grosze, dimensions are mm. A missing fee makes the total unknown. Zero spare length requires verification. The result describes only the documented checks. A physical constraint that fails takes priority over open questions.
+To try a local copy of the plugin, run `claude --plugin-dir .` in the repository folder.
 
-## Limits and privacy
+## License
 
-Use invented examples in the demo. The script echoes quote IDs, scope, comparison basis and source references without redaction. Redact documents before sharing them with an assistant. Do not include names, account numbers, order IDs, serial numbers or private URLs. The skill never needs a complete invoice. Use current manufacturer specifications for final verification. Keep price information in the conversation. Hardware tools cannot supply live shop offers, determine FPS or place orders.
-
-This is a review build. The examples, tests and instructions are separate from the Koonfi service. No product catalog, server implementation, store data or credentials are bundled. Licensing is pending owner review.
+No license has been chosen yet, so default copyright applies. Questions and corrections are welcome in [Issues](https://github.com/Koonfi/koonfi-hardware/issues).
