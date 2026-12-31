@@ -16,9 +16,17 @@ It is made by [Koonfi](https://koonfi.eu/), a PC hardware comparison site and PC
 **Claude Code**
 
 ```
+/plugin install koonfi-pc-upgrade@anthropic-plugin-directory
+```
+
+This installs the published version from the Claude directory. To install from this repository instead:
+
+```
 /plugin marketplace add Koonfi/koonfi-hardware
 /plugin install koonfi-hardware@koonfi
 ```
+
+Use one of the two, not both. They contain the same skill.
 
 **Codex**
 
@@ -27,7 +35,7 @@ codex plugin marketplace add Koonfi/koonfi-hardware
 codex plugin add koonfi-hardware@koonfi
 ```
 
-**Claude on the web or desktop.** Download this repository, zip the folder `plugins/koonfi-hardware/skills/koonfi-pc-upgrade` and [upload it as a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+**Claude on the web or desktop.** Open [Koonfi PC Upgrade in the Claude directory](https://claude.ai/customize/plugins/id/13595ed7-fa85-495e-b231-4634b59e62cd%40anthropic-plugin-directory?via=directory). You can also download this repository, zip the folder `plugins/koonfi-hardware/skills/koonfi-pc-upgrade` and [upload it as a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 The plugin contains [one text file with instructions](plugins/koonfi-hardware/skills/koonfi-pc-upgrade/SKILL.md). It starts no server and runs no code on your computer.
 
